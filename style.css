@@ -1,0 +1,161 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff4e8b,#ff77a9,#ffb6c1,#ffd1dc);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,.15);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 40px rgba(255,255,255,.3);
+    animation:fade 2s;
+    z-index:2;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.name{
+    font-family:'Dancing Script',cursive;
+    color:#fff;
+    font-size:65px;
+    text-shadow:0 0 20px #ff0066;
+    animation:pulse 2s infinite;
+}
+
+.title{
+    color:white;
+    margin-top:10px;
+    font-size:34px;
+}
+
+.message{
+    margin-top:30px;
+    color:white;
+    line-height:1.9;
+    font-size:20px;
+}
+
+.btn{
+    margin-top:40px;
+    border:none;
+    outline:none;
+    cursor:pointer;
+    padding:16px 45px;
+    border-radius:50px;
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    background:#ff2d75;
+    transition:.4s;
+    box-shadow:0 0 20px #ff2d75;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    background:#ff0055;
+    box-shadow:0 0 35px #ff0055;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#fff;
+    font-size:24px;
+    animation:float linear forwards;
+    opacity:.9;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+@media(max-width:768px){
+
+.name{
+font-size:48px;
+}
+
+.title{
+font-size:24px;
+}
+
+.message{
+font-size:17px;
+}
+
+.btn{
+font-size:18px;
+padding:14px 35px;
+}
+
+.container{
+padding:25px;
+}
+
+}
